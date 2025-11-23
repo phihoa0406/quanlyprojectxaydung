@@ -8,4 +8,6 @@ public interface UserService {
     public ResponseEntity<?> save(JsonNode userJson, String option);
     public ResponseEntity<?> delete(long id);
     public User getUserById(int id);
+    public User checkLogin(String username, String password);
+
 }

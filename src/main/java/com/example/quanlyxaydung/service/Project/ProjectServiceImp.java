@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -18,6 +19,16 @@ public class ProjectServiceImp implements ProjectService {
     @Autowired
     private ProjectRepository projectRepository;
 
+
+    @Override
+    public List<Project> getAllProjects() {
+        return projectRepository.findAll();
+    }
+
+    @Override
+    public List<Project> searchProjects(String keyword) {
+        return projectRepository.findByProjectNameContainingIgnoreCase(keyword);
+    }
     @Override
     @Transactional
     public ResponseEntity<?> save(JsonNode json) {

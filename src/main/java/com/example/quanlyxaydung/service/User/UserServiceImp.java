@@ -28,6 +28,20 @@ public class UserServiceImp implements UserService{
         this.objectMapper = objectMapper;
     }
 
+    @Override
+    public User checkLogin(String username, String password) {
+        User user = userRepository.findByUsername(username);
+        if (user == null) return null;
+
+        // Plain text login (theo yêu cầu)
+        if (user.getPassword().equals(password)) {
+            return user;
+        }
+
+        return null;
+    }
+
+
     public ResponseEntity<?> register(User user){
         // Kiểm tra username đã tồn tại chưa
         if (userRepository.existsByUsername(user.getUsername())) {
@@ -82,6 +96,7 @@ public class UserServiceImp implements UserService{
             e.printStackTrace();
             return ResponseEntity.badRequest().build();
         }
+
     }
 
     @Override

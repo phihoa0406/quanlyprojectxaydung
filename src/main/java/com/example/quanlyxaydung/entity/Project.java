@@ -17,7 +17,7 @@ public class Project {
     @Column(name = "id_project")
     private int idProject; // id project
     @Column(name = "project_name")
-    private String ProjectName ; //ten du an
+    private String projectName ; //ten du an
     @Column(name = "location")
     private String Location; // địa điểm
     @Column(name = "start_date")
